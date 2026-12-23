@@ -1,11 +1,9 @@
-"""Three from-scratch structures with one interface:
-insert(rec), search(id), update_status(id, status), delete(id), items().
-A record is a list: [app_id, name, service, city, date, status]."""
+
 ID, NAME, SERVICE, CITY, DATE, STATUS = range(6)
 
 
 class DynamicArray:
-    """Unsorted array with manual doubling. Precondition for insert: ID is new."""
+    
     def __init__(self):
         self._cap, self._n = 8, 0
         self._a = [None] * 8
@@ -196,12 +194,12 @@ class HashTable:
     def _init(self, bits):
         self.bits, self.cap = bits, 1 << bits
         self.slots = [None] * self.cap
-        self._n = self._used = 0                     # used = live + tombstones
+        self._n = self._used = 0                     
 
     def __len__(self):
         return self._n
 
-    def _home(self, key):                            # Fibonacci (multiplicative) hashing
+    def _home(self, key):                         
         return ((key * 11400714819323198485) & 0xFFFFFFFFFFFFFFFF) >> (64 - self.bits)
 
     def _find(self, key):
@@ -232,7 +230,7 @@ class HashTable:
                 return False
             i = (i + 1) & mask
         if grave >= 0:
-            i = grave                                # reuse tombstone
+            i = grave                               
         else:
             self._used += 1
         slots[i] = rec
