@@ -1,4 +1,4 @@
-"""Generate synthetic (fictional) IBCC-style applications. Usage: python data_scripts/generate_data.py [N]"""
+
 import csv, datetime, pathlib, random, sys
 
 HEADER = ["app_id", "name", "service", "city", "date", "status"]
