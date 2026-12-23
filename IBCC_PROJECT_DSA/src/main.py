@@ -1,4 +1,4 @@
-"""CLI for the IBCC application tracking system. Run: python src/main.py"""
+
 import datetime, itertools, pathlib, sys, time
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(ROOT / "data_scripts"), str(ROOT / "benchmarks")]
