@@ -27,7 +27,7 @@ This project is developed as a semester project for the Data Structures course. 
 Clone the repository:
 
 ```bash
-git clone YOUR_REPOSITORY_URL
+https://github.com/ifrahmudassar1212-stack/DS-Project-250901053-AI02.git
 ```
 
 Navigate to the project folder and run:
