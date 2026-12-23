@@ -1,4 +1,4 @@
-"""Benchmark all structures on identical data and operation sequences."""
+
 import csv, gc, pathlib, platform, random, sys, time, tracemalloc
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(ROOT / "src"), str(ROOT / "data_scripts")]
@@ -32,7 +32,7 @@ def bench(cls, records, extra):
     row["update_1k_ms"] = timed(s.update_status, [(k, "Approved") for (k,) in q])
     row["insert_1k_ms"] = timed(s.insert, [(r[:],) for r in extra])
     row["delete_1k_ms"] = timed(s.delete, q)
-    # 10,000 mixed operations: 60% search, 15% update, 15% insert, 10% delete
+
     live, ops, new = ids[:], [], 0
     for _ in range(10000):
         x = rng.random()
@@ -49,7 +49,7 @@ def bench(cls, records, extra):
             i = rng.randrange(len(live))
             live[i], live[-1] = live[-1], live[i]
             ops.append((s.delete, (live.pop(),)))
-    # the mix runs on a fresh copy so all structures start from the same state
+
     s = build(cls, records)
     ops = [(getattr(s, f.__name__), a) for f, a in ops]
     t = time.perf_counter()
@@ -58,7 +58,7 @@ def bench(cls, records, extra):
     row["mixed_10k_ms"] = (time.perf_counter() - t) * 1000
     del s, ops
     gc.collect()
-    # memory of the structure only (records are allocated before tracing starts)
+
     copies = [r[:] for r in records]
     tracemalloc.start()
     s = cls()
